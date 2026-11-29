@@ -1,8 +1,9 @@
 // Records a conversion through the RastroAff REST API. Node.js 18+, no dependencies.
-//   RASTRO_API_KEY=rst_... node conversion.mjs CLICK_ID ORDER_ID 49.90
+//   RASTRO_BASE_URL=https://your-network.rastroaff.com RASTRO_API_KEY=rst_... node conversion.mjs CLICK_ID ORDER_ID 49.90
+// RASTRO_BASE_URL is your network's address (or custom domain), not rastroaff.com.
 
 export async function recordConversion(conversion) {
-  const res = await fetch("https://rastroaff.com/api/v1/conversions", {
+  const res = await fetch(`${process.env.RASTRO_BASE_URL.replace(/\/$/, "")}/api/v1/conversions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RASTRO_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify(conversion),

@@ -1,6 +1,8 @@
 """Records a conversion through the RastroAff REST API. Python 3, standard library only.
 
-    RASTRO_API_KEY=rst_... python3 conversion.py CLICK_ID ORDER_ID 49.90
+    RASTRO_BASE_URL=https://your-network.rastroaff.com RASTRO_API_KEY=rst_... python3 conversion.py CLICK_ID ORDER_ID 49.90
+
+RASTRO_BASE_URL is your network's address (or custom domain), not rastroaff.com.
 """
 import json
 import os
@@ -11,7 +13,7 @@ import urllib.request
 
 def record_conversion(conversion):
     req = urllib.request.Request(
-        "https://rastroaff.com/api/v1/conversions",
+        os.environ["RASTRO_BASE_URL"].rstrip("/") + "/api/v1/conversions",
         data=json.dumps(conversion).encode(),
         headers={"Authorization": f"Bearer {os.environ['RASTRO_API_KEY']}",
                  "Content-Type": "application/json"},

@@ -3,7 +3,7 @@
 The same as the postback, but with a JSON body and an **API key** instead of the postback token. Useful when you already call APIs from your backend.
 
 1. Log in to RastroAff with the advertiser account, open **API** and create a key with **write** access. It starts with `rst_` and is shown only once.
-2. `POST https://rastroaff.com/api/v1/conversions` with `Authorization: Bearer rst_...`.
+2. `POST https://your-network.rastroaff.com/api/v1/conversions` with `Authorization: Bearer rst_...`. Use your network's address (the one you sign in on) or your custom domain: the main site, rastroaff.com, has no API. The scripts read it from `RASTRO_BASE_URL`.
 
 | Field | Type | What it does |
 |---|---|---|
@@ -19,7 +19,7 @@ The same as the postback, but with a JSON body and an **API key** instead of the
 
 Answers: `201` for a new conversion, `200` for an update or a duplicate. Errors come as JSON with a code and a message. Limit: 600 requests per minute per key.
 
-The full specification (OpenAPI 3.1) is at `https://rastroaff.com/api/v1/openapi.json`.
+The full specification (OpenAPI 3.1) is at `https://your-network.rastroaff.com/api/v1/openapi.json`.
 
 | File | Language |
 |---|---|
